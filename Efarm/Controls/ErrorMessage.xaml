@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<toolkit:Popup
+    x:Class="Efarm.Control.ErrorMessage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:fontawesome="clr-namespace:Efarm.Utility"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    CanBeDismissedByTappingOutsideOfPopup="True"
+    Color="Transparent">
+
+    <Border
+        Margin="10"
+        Padding="10"
+        Background="White"
+        BackgroundColor="White"
+        WidthRequest="300">
+        <Border.StrokeShape>
+            <RoundRectangle CornerRadius="12" />
+        </Border.StrokeShape>
+        <StackLayout>
+            <Image
+                x:Name="bounceImage"
+                Margin="10"
+                Aspect="AspectFit"
+                HeightRequest="68"
+                Source="error_message.png"
+                WidthRequest="68" />
+            <Label
+                x:Name="lblMessage"
+                HorizontalOptions="Center"
+                HorizontalTextAlignment="Center"
+                Text="Your account has been registered successfully Your account has been registered successfully Your account has been registered successfully"
+                VerticalOptions="Center" />
+
+            <HorizontalStackLayout HorizontalOptions="Center" Spacing="10">
+                <Button
+                    x:Name="btnCancel"
+                    BackgroundColor="{StaticResource AppGreenColor}"
+                    BorderColor="{StaticResource AppGreenColor}"
+                    BorderWidth="2"
+                    Clicked="btnCancel_Clicked"
+                    FontAttributes="Bold"
+                    Text="Cancel"
+                    TextColor="White" />
+
+                <Button
+                    x:Name="btnOk"
+                    BackgroundColor="{StaticResource AppGreenColor}"
+                    BorderColor="{StaticResource AppGreenColor}"
+                    BorderWidth="2"
+                    Clicked="btnOk_Clicked"
+                    FontAttributes="Bold"
+                    HeightRequest="40"
+                    HorizontalOptions="Center"
+                    Text="Ok"
+                    TextColor="White"
+                    VerticalOptions="Center" />
+            </HorizontalStackLayout>
+        </StackLayout>
+    </Border>
+
+
+
+
+
+</toolkit:Popup>

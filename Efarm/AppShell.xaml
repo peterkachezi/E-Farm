@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="Efarm.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:account="clr-namespace:Efarm.Pages.Account"
+    xmlns:appointment="clr-namespace:Efarm.Pages.Appointment"
+    xmlns:blogs="clr-namespace:Efarm.Pages.Blogs"
+    xmlns:callback="clr-namespace:Efarm.Pages.Callback"
+    xmlns:contactUs="clr-namespace:Efarm.Pages.ContactUs"
+    xmlns:dashboard="clr-namespace:Efarm.Pages.Dashboard"
+    xmlns:dependants="clr-namespace:Efarm.Pages.Dependants"
+    xmlns:familyMember="clr-namespace:Efarm.Pages.FamilyMember"
+    xmlns:feedback="clr-namespace:Efarm.Pages.Feedback"
+    xmlns:fontawesome="clr-namespace:Efarm.Utility"
+    xmlns:hospitalVisit="clr-namespace:Efarm.Pages.HospitalVisit"
+    xmlns:local="clr-namespace:Efarm"
+    xmlns:locations="clr-namespace:Efarm.Pages.MedicalCentres"
+    xmlns:offers="clr-namespace:Efarm.Pages.Offers"
+    xmlns:pharmacy="clr-namespace:Efarm.Pages.Pharmacy"
+    xmlns:settings="clr-namespace:Efarm.Pages.Settings"
+    xmlns:telemedicine="clr-namespace:Efarm.Pages.Telemedicine"
+    xmlns:templates="clr-namespace:Efarm.Controls"
+    Shell.FlyoutBehavior="Flyout">
+
+    <Shell.FlyoutHeader>
+        <templates:FlyoutHeader />
+    </Shell.FlyoutHeader>
+
+    <ShellContent
+        Title="Dashboard"
+        ContentTemplate="{DataTemplate dashboard:DashboardPage}"
+        Route="DashboardPage">
+        <ShellContent.Icon>
+            <FontImageSource
+                FontFamily="FontAwesome"
+                Glyph="{x:Static fontawesome:IconFont.ClockO}"
+                Size="25"
+                Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+    <ShellContent Title="My Orders" Route="AppointmentPage">
+        <ShellContent.Icon>
+            <FontImageSource
+                FontFamily="FontAwesome"
+                Glyph="{x:Static fontawesome:IconFont.CalendarCheckO}"
+                Size="25"
+                Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+    <ShellContent Title="Prices" Route="AddMemberPage">
+        <ShellContent.Icon>
+            <FontImageSource
+                FontFamily="FontAwesome"
+                Glyph="{x:Static fontawesome:IconFont.Bell}"
+                Size="25"
+                Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+    <ShellContent Title="Delivery" Route="MedicalCentrePage">
+        <ShellContent.Icon>
+            <FontImageSource
+                FontFamily="FontAwesome"
+                Glyph="{x:Static fontawesome:IconFont.LocationArrow}"
+                Size="25"
+                Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+    <ShellContent Title="Feedback" Route="FeedbackHistoryPage">
+        <ShellContent.Icon>
+            <FontImageSource
+                FontFamily="FontAwesome"
+                Glyph="{x:Static fontawesome:IconFont.ListAlt}"
+                Size="25"
+                Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+    <ShellContent Title="Logistics / Service " Route="FeedbackHistoryPage">
+        <ShellContent.Icon>
+            <FontImageSource
+                FontFamily="FontAwesome"
+                Glyph="{x:Static fontawesome:IconFont.ListAlt}"
+                Size="25"
+                Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+
+
+
+    <ShellContent Title="Offers" Route="OfferPage">
+        <ShellContent.Icon>
+            <FontImageSource
+                FontFamily="FontAwesome"
+                Glyph="{x:Static fontawesome:IconFont.Gift}"
+                Size="25"
+                Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+    <ShellContent Title="Contact us" Route="ContactUsPage">
+        <ShellContent.Icon>
+            <FontImageSource
+                FontFamily="FontAwesome"
+                Glyph="{x:Static fontawesome:IconFont.Headphones}"
+                Size="25"
+                Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+    <ShellContent Title="Settings" Route="SettingsPage">
+        <ShellContent.Icon>
+            <FontImageSource
+                FontFamily="FontAwesome"
+                Glyph="{x:Static fontawesome:IconFont.Cog}"
+                Size="25"
+                Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+    <ShellContent Title="FAQs" Route="SettingsPage">
+        <ShellContent.Icon>
+            <FontImageSource
+                FontFamily="FontAwesome"
+                Glyph="{x:Static fontawesome:IconFont.Cog}"
+                Size="25"
+                Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+
+
+
+    <ShellContent
+        Title="Logout"
+        ContentTemplate="{DataTemplate account:SignInPage2}"
+        Route="SignInPage2">
+        <ShellContent.Icon>
+            <FontImageSource
+                FontFamily="FontAwesome"
+                Glyph="{x:Static fontawesome:IconFont.SignOut}"
+                Size="25"
+                Color="Black" />
+        </ShellContent.Icon>
+    </ShellContent>
+</Shell>

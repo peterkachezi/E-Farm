@@ -1,0 +1,414 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="Efarm.Pages.Dashboard.DashboardPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:control="clr-namespace:Efarm.Control"
+    xmlns:fontawesome="clr-namespace:Efarm.Utility"
+    xmlns:rating="clr-namespace:Syncfusion.Maui.Inputs;assembly=Syncfusion.Maui.Inputs"
+    xmlns:sfavatar="clr-namespace:Syncfusion.Maui.Core;assembly=Syncfusion.Maui.Core"
+    xmlns:toolkit="http://schemas.microsoft.com/dotnet/2022/maui/toolkit"
+    xmlns:viewmodel="clr-namespace:Efarm.ViewModels"
+    Title="E-Farm"
+    Shell.BackgroundColor="White"
+    Shell.ForegroundColor="Black"
+    Shell.TitleColor="Black">
+
+    <ScrollView VerticalScrollBarVisibility="Never">
+
+        <VerticalStackLayout Spacing="5">
+
+            <!--#region Hospital Services-->
+            <Border
+                Margin="10,0,10,0"
+                Padding="0"
+                HeightRequest="160"
+                StrokeShape="RoundRectangle 5,5,5,5">
+
+                <StackLayout>
+                    <Grid
+                        Padding="10"
+                        ColumnDefinitions="*,*"
+                        RowDefinitions="*">
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HorizontalOptions="Start"
+                            Text="Orders &amp; Tracking" />
+
+                    </Grid>
+                    <Grid
+                        Margin="0,18,0,0"
+                        ColumnDefinitions="*,*,*"
+                        RowDefinitions="*">
+                        <StackLayout Grid.Column="0">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="hvisit.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                Margin="5,0,0,0"
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="My Orders"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Benefits}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+
+                        <StackLayout Grid.Column="1">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="find_hospital.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Pending Deliveries"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding FindHospital}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+
+                        <StackLayout Grid.Column="2">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="find_hospital.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Order History"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding FindHospital}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+
+
+                    </Grid>
+                </StackLayout>
+            </Border>
+            <!--#endregion-->
+
+            <!--#region Get Help-->
+            <Border
+                Margin="10,0,10,0"
+                Padding="0"
+                HeightRequest="160"
+                StrokeShape="RoundRectangle 5,5,5,5">
+
+                <StackLayout>
+                    <Grid
+                        Padding="10"
+                        ColumnDefinitions="*,*"
+                        RowDefinitions="*">
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HorizontalOptions="Start"
+                            Text="Get Help" />
+
+                    </Grid>
+                    <Grid
+                        Margin="0,18,0,0"
+                        ColumnDefinitions="*,*,*"
+                        RowDefinitions="*">
+                        <StackLayout Grid.Column="0">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="callback.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Callback Request"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding CallBackRequest}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                        <StackLayout Grid.Column="1">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="callback.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Feedback"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Complaint}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                        <StackLayout Grid.Column="2">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="faqs.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="FAQs"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding FAQS}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                    </Grid>
+                </StackLayout>
+            </Border>
+            <!--#endregion-->
+
+            <!--#region Utilities-->
+            <Border
+                Margin="10,0,10,0"
+                Padding="0"
+                HeightRequest="160"
+                StrokeShape="RoundRectangle 5,5,5,5">
+
+                <StackLayout>
+                    <Grid
+                        Padding="10"
+                        ColumnDefinitions="*,*"
+                        RowDefinitions="*">
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HorizontalOptions="Start"
+                            Text="Utilities" />
+
+                    </Grid>
+                    <Grid
+                        Margin="0,18,0,0"
+                        ColumnDefinitions="*,*,*"
+                        RowDefinitions="*">
+                        <StackLayout Grid.Column="0">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="faqs.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="About Us"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Ecard}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                        <StackLayout Grid.Column="1">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="settings.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Settings"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Settings}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                        <StackLayout Grid.Column="2">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="faqs.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="My Profile"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Profile}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                    </Grid>
+                </StackLayout>
+            </Border>
+            <!--#endregion-->
+
+            <!--#region Discover More-->
+            <Border
+                Margin="10,0,10,0"
+                Padding="0"
+                HeightRequest="160"
+                StrokeShape="RoundRectangle 5,5,5,5">
+
+                <StackLayout>
+                    <Grid
+                        Padding="10"
+                        ColumnDefinitions="*,*"
+                        RowDefinitions="*">
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HorizontalOptions="Start"
+                            Text="Logistics / Service" />
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="1"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HorizontalOptions="End"
+                            IsVisible="False"
+                            Text="View All"
+                            TextColor="Green" />
+                    </Grid>
+                    <Grid
+                        Margin="0,18,0,0"
+                        ColumnDefinitions="*,*,*"
+                        RowDefinitions="*">
+                        <StackLayout Grid.Column="0">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="hvisit.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Next Delivery Schedule"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Whatsap}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                        <StackLayout Grid.Column="1">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="contactus.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Pickup Points Near You"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ContacUs}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                        <StackLayout Grid.Column="2">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="hvisit.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Delivery Progress"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding BookTelemedicine}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                    </Grid>
+                </StackLayout>
+            </Border>
+            <!--#endregion-->
+
+            <!--#region Emergency Services-->
+            <Border
+                Margin="10,0,10,10"
+                Padding="0"
+                HeightRequest="160"
+                StrokeShape="RoundRectangle 5,5,5,5">
+
+                <StackLayout>
+                    <Grid
+                        Padding="10"
+                        ColumnDefinitions="Auto,*"
+                        RowDefinitions="*">
+                        <Label
+                            Grid.Row="0"
+                            Grid.Column="0"
+                            FontAttributes="Bold"
+                            FontSize="15"
+                            HorizontalOptions="Start"
+                            Text="Customer Value / Benefits" />
+
+                    </Grid>
+                    <Grid
+                        Margin="0,18,0,0"
+                        ColumnDefinitions="*,*,*"
+                        RowDefinitions="*">
+                        <StackLayout Grid.Column="0">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="hvisit.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Bulk Discounts Available"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding Ambulance}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                        <StackLayout Grid.Column="1">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="settings.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Special Offers"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding ChronicDisease}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                        <StackLayout Grid.Column="2">
+                            <Image
+                                Margin="5"
+                                HeightRequest="40"
+                                Source="faqs.svg"
+                                VerticalOptions="Center" />
+                            <Label
+                                FontSize="12"
+                                HorizontalTextAlignment="Center"
+                                Text="Payment Status"
+                                VerticalOptions="Center" />
+                            <StackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Command="{Binding BookSurgery}" />
+                            </StackLayout.GestureRecognizers>
+                        </StackLayout>
+                    </Grid>
+                </StackLayout>
+            </Border>
+            <!--#endregion-->
+
+
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
